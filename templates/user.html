@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User Vote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h2>Vote for Your Candidate</h2>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/logout">Logout</a>
+    </nav>
+
+    {% if success %}
+    <p style="color: green;">You have successfully voted!</p>
+    {% elif has_voted %}
+    <p style="color: red;">You have already voted.</p>
+    {% endif %} {% if not has_voted %}
+    <form method="POST">
+        {% for candidate in candidates %}
+        <input type="radio" name="candidate" value="{{ candidate.id }}"> {{ candidate.name }} ({{ candidate.party }})<br> {% endfor %}
+        <input type="submit" value="Vote">
+    </form>
+    {% endif %}
+</body>
+
+</html>

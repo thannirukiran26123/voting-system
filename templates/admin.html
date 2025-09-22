@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="center-box">
+        <h2>Admin Dashboard</h2>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/logout">Logout</a>
+        </nav>
+        <h3>Registered Users</h3>
+        <ul>
+            {% for user in users %}
+            <li>{{ user.name }} - {{ user.email }} ({{ user.role }})</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Registered Candidates</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Party</th>
+                    <th>Votes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidates %}
+                <tr>
+                    <td>{{ candidate.name }}</td>
+                    <td>{{ candidate.party }}</td>
+                    <td>{{ candidate.votes }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>

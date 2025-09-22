@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Candidate Dashboard</title>
+    <style>
+        body {
+            background: url('/static/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+        
+        .centered {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+        }
+        
+        ul {
+            text-align: left;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            padding: 6px;
+        }
+        
+        a {
+            color: #00c8ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="centered">
+        <h2>Candidate Dashboard</h2>
+        <p>Welcome, candidate.</p>
+        <h3>Candidate List</h3>
+        <ul>
+            {% for candidate in candidates %}
+            <li>{{ candidate.name }} ({{ candidate.party }})</li>
+            {% endfor %}
+        </ul>
+        <a href="/logout">Logout</a>
+    </div>
+</body>
+
+</html>
